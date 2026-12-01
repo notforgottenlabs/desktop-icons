@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Icons</title>
+<meta name="description" content="Puts the icons back on a Mac Desktop when Finder is hidden and another file browser, such as ForkLift, is used instead.">
+<style>
+  :root { --bg: #ffffff; --text: #1c1e21; --soft: #5b6470; --line: #dfe3e8; --code: #f4f5f7; --link: #1a5fc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191c; --text: #e8eaed; --soft: #a0a8b3; --line: #30353b; --code: #22262b; --link: #6aa8f7; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 56px; }
+  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .top svg { width: 64px; height: 64px; flex: none; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; }
+  h2 { font-size: 20px; margin: 36px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  a { color: var(--link); }
+  pre { background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 6px 0 12px; overflow-x: auto; }
+  code { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg viewBox="0 0 128 128" role="img" aria-label="Desktop Icons app icon">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4aa3ff"/>
+          <stop offset="1" stop-color="#1557d6"/>
+        </linearGradient>
+      </defs>
+      <rect x="10" y="10" width="108" height="108" rx="25" fill="url(#g)"/>
+      <rect x="33" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
+      <rect x="68" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
+      <rect x="33" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
+      <rect x="68" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
+    </svg>
+    <h1>Desktop Icons</h1>
+  </div>
+
+  <p>I got tired of Finder and switched to ForkLift. It's great, except for one thing: once you hide Finder, your Desktop goes completely empty. No files, no folders, nothing. It turns out Finder is the thing that puts the icons there.</p>
+  <p>You can switch Finder's Desktop back on, but then every folder you double-click opens in Finder again, which is the whole thing I was trying to get away from.</p>
+  <p>So I made this. It's a little app that puts your Desktop icons back, and when you double-click a folder it opens in ForkLift.</p>
+  <p>It's free. You can get it here: <a href="https://github.com/stone30513/desktop-icons">github.com/stone30513/desktop-icons</a></p>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>Your Desktop files, folders and drives show up as icons again, on every screen.</li>
+    <li>Folders open in ForkLift. Everything else opens the way it always did.</li>
+    <li>Put icons wherever you like and they stay put. You can also sort them or snap them to a grid.</li>
+    <li>The usual stuff works: rename, press Space for a quick look, drag things in and out, copy and paste, color tags, undo.</li>
+    <li>A Trash on the Desktop that opens in ForkLift too.</li>
+    <li>A small icon in the menu bar at the top of the screen for the settings.</li>
+  </ul>
+
+  <h2>Heads up before you start</h2>
+  <p>I'll be honest, this isn't a normal app you download and double-click. I'm not a registered Apple developer, so your Mac has to put the app together itself. It's a few lines you copy and paste into Terminal (the app called Terminal that's already on your Mac). The first time, your Mac may ask to install Apple's free developer tools. Say yes and let it finish.</p>
+  <p>I've only used it on my own Mac, which is a newer one running macOS 27, with ForkLift 4. It should work on macOS 14 and up, but I can't promise.</p>
+
+  <h2 id="how-to">How to set it up</h2>
+  <p>Open Terminal and paste these in one at a time, pressing Return after each. If you use ForkLift you can copy them exactly as they are.</p>
+  <ol>
+    <li>Tell your Mac that ForkLift is your file browser now. After this, when another app says "Show in Finder" it shows the file in ForkLift instead. Log out and back in when you've done it.
+      <pre><code>defaults write -g NSFileViewer -string com.binarynights.ForkLift</code></pre></li>
+    <li>Finder normally can't be quit. This lets you quit it, and quits it.
+      <pre><code>defaults write com.apple.finder QuitMenuItem -bool true &amp;&amp; killall Finder</code></pre></li>
+    <li>Tell Finder to stop putting its own icons on the Desktop. Otherwise you'd end up with two of everything.
+      <pre><code>defaults write com.apple.finder CreateDesktop -bool false &amp;&amp; killall Finder</code></pre></li>
+    <li>Get Desktop Icons and start it. Paste these four lines one at a time.
+      <pre><code>git clone https://github.com/stone30513/desktop-icons.git
+cd desktop-icons
+./build.sh install
+open "$HOME/Applications/Desktop Icons.app"</code></pre></li>
+  </ol>
+  <p>Your Mac will ask if Desktop Icons can see your Desktop folder. Say yes, or there's nothing for it to show. Then click the little grid icon in the menu bar and turn on Start at Login so it comes back every time you restart.</p>
+
+  <h2>If you don't use ForkLift</h2>
+  <p>It should work with other file browsers too, but I've only tried ForkLift, so no promises. There's nothing to pick inside the app. It just goes with whatever you set in step 1.</p>
+  <p>In step 1, swap <code>com.binarynights.ForkLift</code> for your app's ID. To find the ID, paste this with your app's name in place of ForkLift:</p>
+  <pre><code>osascript -e 'id of app "ForkLift"'</code></pre>
+
+  <h2>If you change your mind</h2>
+  <p>You can put everything back the way it was. Quit Desktop Icons first (click the grid icon in the menu bar, then Quit), or you'll see two of everything. Then paste this to get Finder and its Desktop back:</p>
+  <pre><code>defaults delete com.apple.finder QuitMenuItem; defaults delete com.apple.finder CreateDesktop; killall Finder</code></pre>
+  <p>And this to make "Show in Finder" go to Finder again. Log out and back in afterwards.</p>
+  <pre><code>defaults delete -g NSFileViewer</code></pre>
+
+  <h2>A few things that won't change</h2>
+  <ul>
+    <li>The Finder face and the Trash stay in the Dock, and clicking them still opens Finder. Apple doesn't let you remove those.</li>
+    <li>The window you get when you open or save a file inside an app is still Apple's.</li>
+    <li>Now and then another app will wake Finder up in the background. You won't see it.</li>
+    <li>If you update Desktop Icons later, your Mac will ask for the Desktop permission again. That's because I'm not a registered Apple developer.</li>
+  </ul>
+
+  <h2>Questions or problems</h2>
+  <p>I made this for myself and I'm sharing it in case it helps someone else. If something breaks, <a href="https://github.com/stone30513/desktop-icons/issues">leave a note here</a>. I'll look when I can, but I can't promise a fix. Use it at your own risk.</p>
+  <p>There's a longer write-up with all the settings and how to remove it <a href="https://github.com/stone30513/desktop-icons#readme">over here</a>.</p>
+
+  <footer>
+    <p>Copyright © 2026 stone30513. Free software under the <a href="https://github.com/stone30513/desktop-icons/blob/main/LICENSE">GNU General Public License, version 3</a>.</p>
+    <p>Not affiliated with BinaryNights (the makers of ForkLift) or Apple.</p>
+  </footer>
+</main>
+</body>
+</html>
