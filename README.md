@@ -16,6 +16,7 @@
 <p align="center">
   <a href="https://stone30513.github.io/desktop-icons/"><b>Project page</b></a> ·
   <a href="#how-to-set-it-up">Set up</a> ·
+  <a href="#download">Download</a> ·
   <a href="#build-and-install">Build</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#uninstall">Uninstall</a> ·
@@ -47,7 +48,7 @@ If you have made an app such as ForkLift your file browser and hidden Finder, yo
 ## Requirements
 
 - macOS 14 or later. It has been run only on macOS 27 on an Apple silicon Mac.
-- The Swift compiler, from Xcode or the Xcode Command Line Tools (`xcode-select --install`), to build it. There is no download to install; you build it yourself.
+- An Apple silicon Mac for the download. To build it yourself instead, the Swift compiler, from Xcode or the Xcode Command Line Tools (`xcode-select --install`).
 - A file browser to open folders in. It was written for and tested with [ForkLift](https://binarynights.com) 4.
 
 ## How to set it up
@@ -80,7 +81,7 @@ defaults write com.apple.finder QuitMenuItem -bool true && killall Finder
 defaults write com.apple.finder CreateDesktop -bool false && killall Finder
 ```
 
-**4. Build and open Desktop Icons** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
+**4. Download or build Desktop Icons and open it** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
 
 ### What macOS still keeps
 
@@ -114,7 +115,21 @@ To name a file browser for Desktop Icons only, without step 1:
 defaults write io.github.stone30513.desktop-icons fileBrowser -string com.example.SomeBrowser
 ```
 
+## Download
+
+For Apple silicon Macs. [Download the latest release](https://github.com/stone30513/desktop-icons/releases/latest/download/Desktop-Icons.zip), unzip it, and move **Desktop Icons.app** into the Applications folder in your home folder (`~/Applications`; make it if it is not there). Start at Login works only from an Applications folder.
+
+The app is not signed with an Apple developer certificate, so macOS blocks it the first time:
+
+1. Open **Desktop Icons**. macOS says it cannot check the app; click **Done**.
+2. Open System Settings → **Privacy & Security**, scroll down, and click **Open Anyway** beside Desktop Icons.
+3. Click **Open** when macOS asks again. It remembers the choice for this copy.
+
+Each new release is a new program to macOS: these steps, the Desktop folder question and Full Disk Access come back after an update.
+
 ## Build and install
+
+To build it yourself instead of downloading:
 
 ```
 git clone https://github.com/stone30513/desktop-icons.git
@@ -135,7 +150,7 @@ macOS asks for these; the app works without the second, with the limits noted.
 - **Full Disk Access** (System Settings → Privacy & Security → Full Disk Access): needed for Empty Trash, and for the Trash icon to update the moment the Trash changes. Without it the icon follows the Dock's record of full or empty and Empty Trash reports that it cannot read the Trash. Your file browser needs the same access to list the Trash.
 
 > [!WARNING]
-> **The app is not signed with an Apple developer certificate.** The build script signs it for your own Mac only. macOS treats every rebuild as a new program, so it asks for the Desktop folder again and may drop Full Disk Access after each `./build.sh install`.
+> **The app is not signed with an Apple developer certificate.** macOS treats every rebuild and every new release as a new program, so it asks for the Desktop folder again and may drop Full Disk Access after each `./build.sh install` or update.
 
 ## Settings
 

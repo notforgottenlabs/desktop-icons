@@ -187,7 +187,7 @@
     <div class="wrap narrow">
       <div class="callout">
         <h2>Heads up before you start</h2>
-        <p>I'll be honest, this isn't a normal app you download and double-click. I'm not a registered Apple developer, so your Mac has to put the app together itself. It's a few lines you copy and paste into Terminal (the app called Terminal that's already on your Mac). The first time, your Mac may ask to install Apple's free developer tools. Say yes and let it finish.</p>
+        <p>I'll be honest, this isn't quite a normal app you download and double-click. I'm not a registered Apple developer, so the first time you open it your Mac will block it. You fix that once in System Settings, and step 4 below shows how. The setup also uses a few lines you copy and paste into Terminal (the app called Terminal that's already on your Mac).</p>
         <p>I've only used it on my own Mac, which is a newer one running macOS 27, with ForkLift 4. It should work on macOS 14 and up, but I can't promise.</p>
       </div>
     </div>
@@ -204,12 +204,13 @@
           <div class="code"><pre><code>defaults write com.apple.finder QuitMenuItem -bool true &amp;&amp; killall Finder</code></pre></div></li>
         <li>Tell Finder to stop putting its own icons on the Desktop. Otherwise you'd end up with two of everything.
           <div class="code"><pre><code>defaults write com.apple.finder CreateDesktop -bool false &amp;&amp; killall Finder</code></pre></div></li>
-        <li>Get Desktop Icons and start it. Paste these four lines one at a time.
-          <div class="code"><pre><code>git clone https://github.com/stone30513/desktop-icons.git</code></pre></div>
-          <div class="code"><pre><code>cd desktop-icons</code></pre></div>
-          <div class="code"><pre><code>./build.sh install</code></pre></div>
-          <div class="code"><pre><code>open "$HOME/Applications/Desktop Icons.app"</code></pre></div></li>
+        <li><a href="https://github.com/stone30513/desktop-icons/releases/latest/download/Desktop-Icons.zip">Download Desktop Icons</a> (for Macs with Apple silicon), unzip it, and drag it into the Applications folder inside your home folder. Make that folder if you don't have one. Open it. Your Mac will say it can't check the app, so click Done, then go to System Settings, Privacy &amp; Security, scroll down, click Open Anyway, and click Open.</li>
       </ol>
+      <p>Rather build it yourself? Paste these four lines one at a time instead of downloading:</p>
+      <div class="code"><pre><code>git clone https://github.com/stone30513/desktop-icons.git</code></pre></div>
+      <div class="code"><pre><code>cd desktop-icons</code></pre></div>
+      <div class="code"><pre><code>./build.sh install</code></pre></div>
+      <div class="code"><pre><code>open "$HOME/Applications/Desktop Icons.app"</code></pre></div>
       <p>Your Mac will ask if Desktop Icons can see your Desktop folder. Say yes, or there's nothing for it to show. Then click the little grid icon in the menu bar and turn on Start at Login so it comes back every time you restart.</p>
     </div>
   </section>
