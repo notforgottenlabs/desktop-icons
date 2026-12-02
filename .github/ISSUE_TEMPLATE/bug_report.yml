@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Desktop Icons does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: |
+        1. Open two apps in full screen
+        2. Switch to the Desktop
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: Apple menu → About This Mac.
+      placeholder: "15.2"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Desktop Icons version
+      description: Menu-bar icon → About Desktop Icons, or the commit you built from.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: File browser in use
+      placeholder: ForkLift, Path Finder, Finder, ...
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Your setup
+      options:
+        - label: Show on Every Desktop is on
+        - label: Let Clicks Through Empty Desktop is on
+        - label: More than one display
+        - label: One or more apps in full screen
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, a screen recording, or messages from Console.app.

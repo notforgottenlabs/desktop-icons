@@ -1,0 +1,16 @@
+name: Feature request
+description: Something Desktop Icons should do that it does not.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you would like
+      description: What it should do, and what you do today instead.
+    validations:
+      required: true
+  - type: textarea
+    id: finder
+    attributes:
+      label: How Finder does it
+      description: If Finder's Desktop already does this, describe how, so the app can match it.
