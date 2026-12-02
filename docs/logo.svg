@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Desktop Icons app icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4aa3ff"/>
+      <stop offset="1" stop-color="#1557d6"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="25" fill="url(#g)"/>
+  <rect x="33" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
+  <rect x="68" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
+  <rect x="33" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
+  <rect x="68" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
+</svg>

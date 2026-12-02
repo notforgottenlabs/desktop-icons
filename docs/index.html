@@ -6,112 +6,273 @@
 <title>Desktop Icons for ForkLift: Mac Desktop icons without Finder</title>
 <meta name="description" content="A free Mac app that puts the icons back on your Desktop when Finder is hidden and you use ForkLift, or another file browser, as a Finder replacement.">
 <link rel="canonical" href="https://stone30513.github.io/desktop-icons/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a1840">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Desktop Icons for ForkLift: Mac Desktop icons without Finder">
 <meta property="og:description" content="A free Mac app that puts the icons back on your Desktop when Finder is hidden and you use ForkLift, or another file browser, as a Finder replacement.">
 <meta property="og:url" content="https://stone30513.github.io/desktop-icons/">
 <style>
-  :root { --bg: #ffffff; --text: #1c1e21; --soft: #5b6470; --line: #dfe3e8; --code: #f4f5f7; --link: #1a5fc8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #17191c; --text: #e8eaed; --soft: #a0a8b3; --line: #30353b; --code: #22262b; --link: #6aa8f7; }
+  :root {
+    --bg: #ffffff; --text: #1c1e21; --soft: #5b6470; --line: #e3e7ec; --card: #f6f8fb;
+    --code: #0f1626; --code-text: #e6ecf5; --link: #1a5fc8;
+    --blue1: #4aa3ff; --blue2: #1557d6; --warn-bg: #fff6e5; --warn-line: #f3c46b;
   }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 56px; }
-  .top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .top svg { width: 64px; height: 64px; flex: none; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0; }
-  h2 { font-size: 20px; margin: 36px 0 8px; }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0 0 12px; padding-left: 1.3em; }
-  li { margin: 6px 0; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1117; --text: #e8eaed; --soft: #a0a8b3; --line: #262c36; --card: #161b24;
+      --code: #0a0f1a; --link: #7cb6ff; --warn-bg: #2a2214; --warn-line: #7a5a1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: var(--link); }
-  pre { background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 6px 0 12px; overflow-x: auto; }
-  code { font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
-  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; font-size: 14px; color: var(--soft); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 700px; }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); background: rgba(10,24,64,.72); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .bar img { width: 28px; height: 28px; }
+  .bar b { color: #fff; font-size: 16px; }
+  .bar nav { margin-left: auto; display: flex; gap: 22px; }
+  .bar nav a { color: rgba(255,255,255,.85); text-decoration: none; font-size: 15px; }
+  .bar nav a:hover { color: #fff; }
+
+  /* hero */
+  .hero { color: #fff; text-align: center; padding: 72px 0 0; overflow: hidden;
+    background: radial-gradient(900px 500px at 85% 0%, rgba(74,163,255,.45), transparent 60%),
+                radial-gradient(800px 500px at 0% 100%, rgba(31,199,176,.25), transparent 60%),
+                linear-gradient(160deg, #0a1840 0%, #1b3a9e 60%, #3a2a86 100%); }
+  .hero .icon { width: 96px; height: 96px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.4)); }
+  .eyebrow { display: inline-block; margin: 18px 0 10px; padding: 4px 12px; border-radius: 999px; font-size: 13px; letter-spacing: .02em; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); }
+  .hero h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1.05; margin: 6px 0 14px; letter-spacing: -.02em; }
+  .hero .lede { max-width: 620px; margin: 0 auto 28px; font-size: 19px; color: rgba(255,255,255,.85); }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: #fff; color: #0d2a78; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn svg { width: 18px; height: 18px; }
+  .shot { display: block; width: min(960px, 100%); margin: 56px auto -1px; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 60px rgba(0,0,0,.35); }
+
+  /* sections */
+  section { padding: 64px 0 8px; }
+  h2 { font-size: 30px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 16px; }
+  h2 .num { color: var(--blue1); }
+  p { margin: 0 0 14px; }
+  .story p:first-of-type { font-size: 20px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card .badge { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 12px; background: linear-gradient(180deg, var(--blue1), var(--blue2)); }
+  .card .badge svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--soft); font-size: 16px; }
+
+  .callout { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 16px; padding: 22px 24px; }
+  .callout h2 { font-size: 22px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 24px 0 18px; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 0 0 26px 58px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(180deg, var(--blue1), var(--blue2)); box-shadow: 0 4px 12px rgba(21,87,214,.35); }
+  ol.steps > li::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 6px; width: 2px; background: var(--line); }
+  ol.steps > li:last-child::after { display: none; }
+
+  .code { position: relative; margin: 10px 0 14px; }
+  pre { margin: 0; background: var(--code); color: var(--code-text); border-radius: 12px; padding: 14px 64px 14px 16px; overflow-x: auto; border: 1px solid rgba(255,255,255,.06); }
+  pre::before { content: "$"; color: #6f8bb8; margin-right: 10px; }
+  code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  p code, li > code { background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  .copy { position: absolute; top: 8px; right: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #dbe5f5; font: 600 12px -apple-system, sans-serif; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .copy:hover { background: rgba(255,255,255,.16); }
+  .copy.done { color: #6fe39a; border-color: #2f7d4f; }
+
+  ul.ticks { list-style: none; padding: 0; margin: 8px 0 14px; }
+  ul.ticks li { position: relative; padding-left: 30px; margin: 10px 0; }
+  ul.ticks li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 3px; background: var(--soft); opacity: .5; }
+
+  .end { margin: 72px 0 0; padding: 40px 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+  .end p { margin: 0 0 6px; }
+
+  @media (max-width: 600px) {
+    .bar nav a.hide-sm { display: none; }
+    .hero { padding-top: 48px; }
+    .shot { margin-top: 40px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="top">
-    <svg viewBox="0 0 128 128" role="img" aria-label="Desktop Icons app icon">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#4aa3ff"/>
-          <stop offset="1" stop-color="#1557d6"/>
-        </linearGradient>
-      </defs>
-      <rect x="10" y="10" width="108" height="108" rx="25" fill="url(#g)"/>
-      <rect x="33" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
-      <rect x="68" y="33" width="27" height="27" rx="7" fill="#ffffff"/>
-      <rect x="33" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
-      <rect x="68" y="68" width="27" height="27" rx="7" fill="#ffffff"/>
-    </svg>
-    <h1>Desktop Icons</h1>
+
+<header class="bar">
+  <div class="wrap">
+    <img src="logo.svg" alt="">
+    <b>Desktop Icons</b>
+    <nav>
+      <a class="hide-sm" href="#what">What you get</a>
+      <a href="#how-to">Set up</a>
+      <a href="https://github.com/stone30513/desktop-icons">GitHub</a>
+    </nav>
   </div>
+</header>
 
-  <p>I got tired of Finder and switched to ForkLift. It's great, except for one thing: once you hide Finder, your Desktop goes completely empty. No files, no folders, nothing. It turns out Finder is the thing that puts the icons there.</p>
-  <p>You can switch Finder's Desktop back on, but then every folder you double-click opens in Finder again, which is the whole thing I was trying to get away from.</p>
-  <p>So I made this. It's a little app that puts your Desktop icons back, and when you double-click a folder it opens in ForkLift.</p>
-  <p>It's free. You can get it here: <a href="https://github.com/stone30513/desktop-icons">github.com/stone30513/desktop-icons</a></p>
+<div class="hero">
+  <div class="wrap">
+    <img class="icon" src="logo.svg" alt="Desktop Icons app icon">
+    <div><span class="eyebrow">Free · for ForkLift and other file browsers</span></div>
+    <h1>Desktop Icons</h1>
+    <p class="lede">A free Mac app that puts the icons back on your Desktop when Finder is hidden and you use ForkLift, or another file browser, as a Finder replacement.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/stone30513/desktop-icons">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+        Get it on GitHub
+      </a>
+      <a class="btn ghost" href="#how-to">How to set it up ↓</a>
+    </div>
+    <img class="shot" src="desktop.svg" alt="Drawing of a Mac Desktop with Desktop Icons running: files, folders, a disk and the Trash on the Desktop, and a folder opened in a two-pane file browser">
+  </div>
+</div>
 
-  <h2>What you get</h2>
-  <ul>
-    <li>Your Desktop files, folders and drives show up as icons again, on every screen.</li>
-    <li>Folders open in ForkLift. Everything else opens the way it always did.</li>
-    <li>Put icons wherever you like and they stay put. You can also sort them or snap them to a grid.</li>
-    <li>The usual stuff works: rename, press Space for a quick look, drag things in and out, copy and paste, color tags, undo.</li>
-    <li>A Trash on the Desktop that opens in ForkLift too.</li>
-    <li>A small icon in the menu bar at the top of the screen for the settings.</li>
-  </ul>
+<main>
+  <section class="story">
+    <div class="wrap narrow">
+      <p>I got tired of Finder and switched to ForkLift. It's great, except for one thing: once you hide Finder, your Desktop goes completely empty. No files, no folders, nothing. It turns out Finder is the thing that puts the icons there.</p>
+      <p>You can switch Finder's Desktop back on, but then every folder you double-click opens in Finder again, which is the whole thing I was trying to get away from.</p>
+      <p>So I made this. It's a little app that puts your Desktop icons back, and when you double-click a folder it opens in ForkLift.</p>
+      <p>It's free. You can get it here: <a href="https://github.com/stone30513/desktop-icons">github.com/stone30513/desktop-icons</a></p>
+    </div>
+  </section>
 
-  <h2>Heads up before you start</h2>
-  <p>I'll be honest, this isn't a normal app you download and double-click. I'm not a registered Apple developer, so your Mac has to put the app together itself. It's a few lines you copy and paste into Terminal (the app called Terminal that's already on your Mac). The first time, your Mac may ask to install Apple's free developer tools. Say yes and let it finish.</p>
-  <p>I've only used it on my own Mac, which is a newer one running macOS 27, with ForkLift 4. It should work on macOS 14 and up, but I can't promise.</p>
+  <section id="what">
+    <div class="wrap">
+      <h2>What you get</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>On every screen</h3>
+          <p>Your Desktop files, folders and drives show up as icons again, on every screen.</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M10 13h6M13 10l3 3-3 3"/></svg></div>
+          <h3>Folders open in ForkLift</h3>
+          <p>Folders open in ForkLift. Everything else opens the way it always did.</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>They stay put</h3>
+          <p>Put icons wherever you like and they stay put. You can also sort them or snap them to a grid.</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div>
+          <h3>The usual stuff works</h3>
+          <p>Rename, press Space for a quick look, drag things in and out, copy and paste, color tags, undo.</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div>
+          <h3>A Trash on the Desktop</h3>
+          <p>A Trash on the Desktop that opens in ForkLift too.</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M3 4h18M7 9h10M9 14h6"/><circle cx="12" cy="19" r="1.5"/></svg></div>
+          <h3>Settings in the menu bar</h3>
+          <p>A small icon in the menu bar at the top of the screen for the settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2 id="how-to">How to set it up</h2>
-  <p>Open Terminal and paste these in one at a time, pressing Return after each. If you use ForkLift you can copy them exactly as they are.</p>
-  <ol>
-    <li>Tell your Mac that ForkLift is your file browser now. After this, when another app says "Show in Finder" it shows the file in ForkLift instead. Log out and back in when you've done it.
-      <pre><code>defaults write -g NSFileViewer -string com.binarynights.ForkLift</code></pre></li>
-    <li>Finder normally can't be quit. This lets you quit it, and quits it.
-      <pre><code>defaults write com.apple.finder QuitMenuItem -bool true &amp;&amp; killall Finder</code></pre></li>
-    <li>Tell Finder to stop putting its own icons on the Desktop. Otherwise you'd end up with two of everything.
-      <pre><code>defaults write com.apple.finder CreateDesktop -bool false &amp;&amp; killall Finder</code></pre></li>
-    <li>Get Desktop Icons and start it. Paste these four lines one at a time.
-      <pre><code>git clone https://github.com/stone30513/desktop-icons.git
-cd desktop-icons
-./build.sh install
-open "$HOME/Applications/Desktop Icons.app"</code></pre></li>
-  </ol>
-  <p>Your Mac will ask if Desktop Icons can see your Desktop folder. Say yes, or there's nothing for it to show. Then click the little grid icon in the menu bar and turn on Start at Login so it comes back every time you restart.</p>
+  <section>
+    <div class="wrap narrow">
+      <div class="callout">
+        <h2>Heads up before you start</h2>
+        <p>I'll be honest, this isn't a normal app you download and double-click. I'm not a registered Apple developer, so your Mac has to put the app together itself. It's a few lines you copy and paste into Terminal (the app called Terminal that's already on your Mac). The first time, your Mac may ask to install Apple's free developer tools. Say yes and let it finish.</p>
+        <p>I've only used it on my own Mac, which is a newer one running macOS 27, with ForkLift 4. It should work on macOS 14 and up, but I can't promise.</p>
+      </div>
+    </div>
+  </section>
 
-  <h2>If you don't use ForkLift</h2>
-  <p>It should work with other file browsers too, but I've only tried ForkLift, so no promises. There's nothing to pick inside the app. It just goes with whatever you set in step 1.</p>
-  <p>In step 1, swap <code>com.binarynights.ForkLift</code> for your app's ID. To find the ID, paste this with your app's name in place of ForkLift:</p>
-  <pre><code>osascript -e 'id of app "ForkLift"'</code></pre>
+  <section id="how-to">
+    <div class="wrap narrow">
+      <h2>How to set it up</h2>
+      <p>Open Terminal and paste these in one at a time, pressing Return after each. If you use ForkLift you can copy them exactly as they are.</p>
+      <ol class="steps">
+        <li>Tell your Mac that ForkLift is your file browser now. After this, when another app says "Show in Finder" it shows the file in ForkLift instead. Log out and back in when you've done it.
+          <div class="code"><pre><code>defaults write -g NSFileViewer -string com.binarynights.ForkLift</code></pre></div></li>
+        <li>Finder normally can't be quit. This lets you quit it, and quits it.
+          <div class="code"><pre><code>defaults write com.apple.finder QuitMenuItem -bool true &amp;&amp; killall Finder</code></pre></div></li>
+        <li>Tell Finder to stop putting its own icons on the Desktop. Otherwise you'd end up with two of everything.
+          <div class="code"><pre><code>defaults write com.apple.finder CreateDesktop -bool false &amp;&amp; killall Finder</code></pre></div></li>
+        <li>Get Desktop Icons and start it. Paste these four lines one at a time.
+          <div class="code"><pre><code>git clone https://github.com/stone30513/desktop-icons.git</code></pre></div>
+          <div class="code"><pre><code>cd desktop-icons</code></pre></div>
+          <div class="code"><pre><code>./build.sh install</code></pre></div>
+          <div class="code"><pre><code>open "$HOME/Applications/Desktop Icons.app"</code></pre></div></li>
+      </ol>
+      <p>Your Mac will ask if Desktop Icons can see your Desktop folder. Say yes, or there's nothing for it to show. Then click the little grid icon in the menu bar and turn on Start at Login so it comes back every time you restart.</p>
+    </div>
+  </section>
 
-  <h2>If you change your mind</h2>
-  <p>You can put everything back the way it was. Quit Desktop Icons first (click the grid icon in the menu bar, then Quit), or you'll see two of everything. Then paste this to get Finder and its Desktop back:</p>
-  <pre><code>defaults delete com.apple.finder QuitMenuItem; defaults delete com.apple.finder CreateDesktop; killall Finder</code></pre>
-  <p>And this to make "Show in Finder" go to Finder again. Log out and back in afterwards.</p>
-  <pre><code>defaults delete -g NSFileViewer</code></pre>
+  <section>
+    <div class="wrap narrow">
+      <h2>If you don't use ForkLift</h2>
+      <p>It should work with other file browsers too, but I've only tried ForkLift, so no promises. There's nothing to pick inside the app. It just goes with whatever you set in step 1.</p>
+      <p>In step 1, swap <code>com.binarynights.ForkLift</code> for your app's ID. To find the ID, paste this with your app's name in place of ForkLift:</p>
+      <div class="code"><pre><code>osascript -e 'id of app "ForkLift"'</code></pre></div>
+    </div>
+  </section>
 
-  <h2>A few things that won't change</h2>
-  <ul>
-    <li>The Finder face and the Trash stay in the Dock, and clicking them still opens Finder. Apple doesn't let you remove those.</li>
-    <li>The window you get when you open or save a file inside an app is still Apple's.</li>
-    <li>Now and then another app will wake Finder up in the background. You won't see it.</li>
-    <li>If you update Desktop Icons later, your Mac will ask for the Desktop permission again. That's because I'm not a registered Apple developer.</li>
-  </ul>
+  <section>
+    <div class="wrap narrow">
+      <h2>If you change your mind</h2>
+      <p>You can put everything back the way it was. Quit Desktop Icons first (click the grid icon in the menu bar, then Quit), or you'll see two of everything. Then paste this to get Finder and its Desktop back:</p>
+      <div class="code"><pre><code>defaults delete com.apple.finder QuitMenuItem; defaults delete com.apple.finder CreateDesktop; killall Finder</code></pre></div>
+      <p>And this to make "Show in Finder" go to Finder again. Log out and back in afterwards.</p>
+      <div class="code"><pre><code>defaults delete -g NSFileViewer</code></pre></div>
+    </div>
+  </section>
 
-  <h2>Questions or problems</h2>
-  <p>I made this for myself and I'm sharing it in case it helps someone else. If something breaks, <a href="https://github.com/stone30513/desktop-icons/issues">leave a note here</a>. I'll look when I can, but I can't promise a fix. Use it at your own risk.</p>
-  <p>There's a longer write-up with all the settings and how to remove it <a href="https://github.com/stone30513/desktop-icons#readme">over here</a>.</p>
+  <section>
+    <div class="wrap narrow">
+      <h2>A few things that won't change</h2>
+      <ul class="ticks">
+        <li>The Finder face and the Trash stay in the Dock, and clicking them still opens Finder. Apple doesn't let you remove those.</li>
+        <li>The window you get when you open or save a file inside an app is still Apple's.</li>
+        <li>Now and then another app will wake Finder up in the background. You won't see it.</li>
+        <li>If you update Desktop Icons later, your Mac will ask for the Desktop permission again. That's because I'm not a registered Apple developer.</li>
+      </ul>
+    </div>
+  </section>
 
-  <footer>
-    <p>Copyright © 2026 stone30513. Free software under the <a href="https://github.com/stone30513/desktop-icons/blob/main/LICENSE">GNU General Public License, version 3</a>.</p>
-    <p>Not affiliated with BinaryNights (the makers of ForkLift) or Apple.</p>
+  <section>
+    <div class="wrap narrow">
+      <h2>Questions or problems</h2>
+      <p>I made this for myself and I'm sharing it in case it helps someone else. If something breaks, <a href="https://github.com/stone30513/desktop-icons/issues">leave a note here</a>. I'll look when I can, but I can't promise a fix. Use it at your own risk.</p>
+      <p>There's a longer write-up with all the settings and how to remove it <a href="https://github.com/stone30513/desktop-icons#readme">over here</a>.</p>
+    </div>
+  </section>
+
+  <footer class="end">
+    <div class="wrap narrow">
+      <p>Copyright © 2026 stone30513. Free software under the <a href="https://github.com/stone30513/desktop-icons/blob/main/LICENSE">GNU General Public License, version 3</a>.</p>
+      <p>Not affiliated with BinaryNights (the makers of ForkLift) or Apple.</p>
+    </div>
   </footer>
 </main>
+
+<script>
+  document.querySelectorAll('.code').forEach(function (box) {
+    var b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(box.querySelector('code').innerText).then(function () {
+        b.textContent = 'Copied'; b.classList.add('done');
+        setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1500);
+      });
+    });
+    box.appendChild(b);
+  });
+</script>
 </body>
 </html>

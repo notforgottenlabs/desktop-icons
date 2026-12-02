@@ -1,12 +1,35 @@
-# Desktop Icons
+<p align="center">
+  <img src="docs/logo.svg" width="112" alt="Desktop Icons app icon">
+</p>
 
-Desktop icons for Macs that use another file browser in place of Finder.
+<h1 align="center">Desktop Icons</h1>
+
+<p align="center"><b>Desktop icons for Macs that use another file browser in place of Finder.</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-1557d6" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white" alt="Written in Swift">
+  <img src="https://img.shields.io/badge/tested%20with-ForkLift%204-4aa3ff" alt="Tested with ForkLift 4">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-5b6470" alt="Licence GPL-3.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://stone30513.github.io/desktop-icons/"><b>Project page</b></a> ·
+  <a href="#how-to-set-it-up">Set up</a> ·
+  <a href="#build-and-install">Build</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="#uninstall">Uninstall</a> ·
+  <a href="#support">Support</a>
+</p>
+
+<p align="center">
+  <img src="docs/desktop.svg" width="860" alt="Drawing of a Mac Desktop with Desktop Icons running: files, folders, a disk and the Trash on the Desktop, and a folder opened in a two-pane file browser">
+</p>
 
 If you have made an app such as ForkLift your file browser and hidden Finder, your Desktop goes blank, because Finder is the program that draws Desktop icons. Turning Finder's Desktop back on brings the icons back, but folders you double-click there open in Finder again. Desktop Icons is a small separate app that draws the contents of your Desktop folder itself and opens folders in the file browser you chose.
 
-Project page: <https://stone30513.github.io/desktop-icons/>
-
-It is a personal tool shared as it is. See [Support](#support) before relying on it.
+> [!NOTE]
+> It is a personal tool shared as it is. See [Support](#support) before relying on it.
 
 ## What it does
 
@@ -111,7 +134,8 @@ macOS asks for these; the app works without the second, with the limits noted.
 - **Desktop folder:** asked on first launch. Without it there is nothing to show.
 - **Full Disk Access** (System Settings → Privacy & Security → Full Disk Access): needed for Empty Trash, and for the Trash icon to update the moment the Trash changes. Without it the icon follows the Dock's record of full or empty and Empty Trash reports that it cannot read the Trash. Your file browser needs the same access to list the Trash.
 
-**The app is not signed with an Apple developer certificate.** The build script signs it for your own Mac only. macOS treats every rebuild as a new program, so it asks for the Desktop folder again and may drop Full Disk Access after each `./build.sh install`.
+> [!WARNING]
+> **The app is not signed with an Apple developer certificate.** The build script signs it for your own Mac only. macOS treats every rebuild as a new program, so it asks for the Desktop folder again and may drop Full Disk Access after each `./build.sh install`.
 
 ## Settings
 
@@ -148,7 +172,8 @@ Your files are never stored by the app; it only shows what is in `~/Desktop`.
 
 ## Testing
 
-Two checks run without showing anything on screen:
+<details>
+<summary>Two checks run without showing anything on screen.</summary>
 
 ```
 "build/Desktop Icons.app/Contents/MacOS/Desktop Icons" --selftest
@@ -163,6 +188,8 @@ DESKTOP_ICONS_DIR=/tmp/desk-stress/desk /tmp/desk-stress/desk-stress --stress
 ```
 
 creates, renames, copies and deletes thousands of files in the scratch folder named by `DESKTOP_ICONS_DIR`, with a scratch Trash beside it. It refuses to run without that variable or from inside the app, so it cannot touch your real Desktop or Trash. It ends with `done`.
+
+</details>
 
 ## Support
 
