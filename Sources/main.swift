@@ -168,8 +168,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             self?.buildWindows()
         }
+        // Brings forward only a window already on the Space just shown. Ordering front a window that lives on
+        // another Space makes macOS switch to that Space, so a window attached to a full-screen app's Space
+        // would pull every switch to the Desktop back to that app.
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
-            self?.windows.forEach { $0.orderFront(nil) }
+            self?.windows.filter { $0.isOnActiveSpace }.forEach { $0.orderFront(nil) }
         }
     }
 
