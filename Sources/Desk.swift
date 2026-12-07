@@ -227,9 +227,11 @@ final class Desk {
         let f = s.frame, v = s.visibleFrame
         return CGRect(x: v.minX - f.minX, y: f.maxY - v.maxY, width: v.width, height: v.height).insetBy(dx: 8, dy: 8)
     }
+    /// Names rarely use every label line, so the unused lines may hang below the usable area (over the Dock's edge) instead of stopping icons far above it.
+    var bottomSlack: CGFloat { ceil(textSize * 1.3) * CGFloat(labelLines - 1) }
     func gridCounts(_ screen: Int) -> (cols: Int, rows: Int) {
         let a = area(screen)
-        return (max(1, Int(a.width / cellSize.width)), max(1, Int(a.height / cellSize.height)))
+        return (max(1, Int(a.width / cellSize.width)), max(1, Int((a.height + bottomSlack) / cellSize.height)))
     }
     /// Cell 0,0 is the top-right corner; columns run leftward, the way Finder fills a Desktop.
     func cellOrigin(_ c: Int, _ r: Int, _ screen: Int) -> CGPoint {
@@ -245,7 +247,7 @@ final class Desk {
     func clamp(_ p: CGPoint, _ screen: Int) -> CGPoint {
         let a = area(screen)
         return CGPoint(x: min(max(p.x, a.minX), max(a.minX, a.maxX - cellSize.width)),
-                       y: min(max(p.y, a.minY), max(a.minY, a.maxY - cellSize.height)))
+                       y: min(max(p.y, a.minY), max(a.minY, a.maxY + bottomSlack - cellSize.height)))
     }
 
     // MARK: saved positions (kept as distance from the top-right corner, so a resolution change does not scatter them)
