@@ -627,12 +627,19 @@ final class Desk {
 
     // MARK: thumbnails
 
+    /// True when the file carries its own icon (Finder's custom-icon flag). Finder shows that icon, never a preview, so neither do we.
+    func hasCustomIcon(_ url: URL) -> Bool {
+        var info = [UInt8](repeating: 0, count: 32)
+        let n = getxattr(url.path, "com.apple.FinderInfo", &info, 32, 0, XATTR_NOFOLLOW)
+        return n == 32 && info[8] & 0x04 != 0
+    }
+
     func loadThumbnails() {
         guard defaults.bool(forKey: "showPreviews") else { return }
         let scale = NSScreen.main?.backingScaleFactor ?? 2
         let side = iconSize
         // A preview is re-made when the file changes or the icon size does.
-        for it in files where !it.isSpecial && !it.isDir && (it.thumbStamp != it.modified || it.thumbSide != side) {
+        for it in files where !it.isSpecial && !it.isDir && !hasCustomIcon(it.url) && (it.thumbStamp != it.modified || it.thumbSide != side) {
             let key = it.url.path
             if let c = thumbCache[key], c.0 == it.modified, c.1 == side { it.icon = c.2; it.thumbStamp = it.modified; it.thumbSide = side; continue }
             let req = QLThumbnailGenerator.Request(fileAt: it.url, size: CGSize(width: side, height: side), scale: scale, representationTypes: .thumbnail)
