@@ -229,8 +229,8 @@ final class Desk {
     }
     /// Height of an icon and `lines` lines of its name, from the top of its cell.
     func contentHeight(lines: Int) -> CGFloat { 6 + iconSize + 5 + ceil(textSize * 1.3) * CGFloat(lines) + 2 }
-    /// Distance from the first row's top to the last row's top. The last row keeps every label line (labelLines) above the Dock.
-    func rowSpan(_ screen: Int) -> CGFloat { max(0, area(screen).height - contentHeight(lines: labelLines)) }
+    /// Distance from the first row's top to the last row's top. The last row keeps three label lines above the Dock; a fourth line of a very long name may run under it.
+    func rowSpan(_ screen: Int) -> CGFloat { max(0, area(screen).height - contentHeight(lines: min(3, labelLines))) }
     func gridCounts(_ screen: Int) -> (cols: Int, rows: Int) {
         let a = area(screen)
         return (max(1, Int(a.width / cellSize.width)), rowCount(screen))
