@@ -167,10 +167,10 @@ func runStress() -> Never {
 
     print("14. Start at Login file")
     let agent = dir.deletingLastPathComponent().appendingPathComponent("agent.plist")
-    try? PropertyListSerialization.data(fromPropertyList: LoginItem.agent(program: "/Users/x/Applications/Desktop Icons.app/Contents/MacOS/Desktop Icons"), format: .xml, options: 0).write(to: agent)
+    try? PropertyListSerialization.data(fromPropertyList: LoginItem.agent(program: "/Users/x/Applications/NF Desktop.app/Contents/MacOS/NF Desktop"), format: .xml, options: 0).write(to: agent)
     let lint = Process(); lint.executableURL = URL(fileURLWithPath: "/usr/bin/plutil"); lint.arguments = ["-lint", agent.path]
     try? lint.run(); lint.waitUntilExit()
-    print("     file is valid: \(lint.terminationStatus == 0); refused from the build folder: \(!LoginItem.isInstalled("/Users/x/workspace/desktop-icons/build/Desktop Icons.app")); allowed from Applications: \(LoginItem.isInstalled("/Users/x/Applications/Desktop Icons.app"))")
+    print("     file is valid: \(lint.terminationStatus == 0); refused from the build folder: \(!LoginItem.isInstalled("/Users/x/workspace/desktop-icons/build/NF Desktop.app")); allowed from Applications: \(LoginItem.isInstalled("/Users/x/Applications/NF Desktop.app"))")
 
     print("15. Trash icon (a scratch Trash folder, never the real one)")
     let trashDir = D.trashURL

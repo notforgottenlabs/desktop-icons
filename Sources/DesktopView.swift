@@ -651,14 +651,14 @@ final class DesktopView: NSView, NSServicesMenuRequestor, NSDraggingSource, NSTe
         m.addItem(.separator())
         if D.undo.canUndo { m.addItem(ClosureItem("Undo \(D.undo.undoActionName)") { self.D.undo.undo() }) }
         if D.undo.canRedo { m.addItem(ClosureItem("Redo \(D.undo.redoActionName)") { self.D.undo.redo() }) }
-        let app = NSMenuItem(title: "Desktop Icons", action: nil, keyEquivalent: "")
+        let app = NSMenuItem(title: "NF Desktop", action: nil, keyEquivalent: "")
         let asub = NSMenu()
         let login = ClosureItem("Start at Login") { LoginItem.toggle() }
         login.state = LoginItem.isOn ? .on : .off
         asub.addItem(login)
         asub.addItem(ClosureItem("Refresh") { self.D.reload() })
         asub.addItem(.separator())
-        asub.addItem(ClosureItem("Quit Desktop Icons") { NSApp.terminate(nil) })
+        asub.addItem(ClosureItem("Quit NF Desktop") { NSApp.terminate(nil) })
         app.submenu = asub
         m.addItem(app)
         return m

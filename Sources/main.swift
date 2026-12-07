@@ -7,7 +7,7 @@ import ServiceManagement
 /// Start at Login is a small settings file that macOS reads at login (a "launch agent"). Besides starting the app,
 /// it tells macOS to start it again if it ever crashes. Quitting from the menu is respected: no restart.
 enum LoginItem {
-    static let label = "io.github.stone30513.desktop-icons"
+    static let label = "io.github.notforgottenlabs.nf-desktop"
     static var file: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents/\(label).plist") }
     static var isOn: Bool { FileManager.default.fileExists(atPath: file.path) || SMAppService.mainApp.status == .enabled }
     /// The build folder is wiped by every rebuild, so only a copy in an Applications folder may be started at login.
@@ -23,7 +23,7 @@ enum LoginItem {
             if FileManager.default.fileExists(atPath: file.path) { try FileManager.default.removeItem(at: file); return }
             guard isInstalled(Bundle.main.bundlePath), let program = Bundle.main.executablePath else {
                 D.fail("Start at Login needs the installed copy",
-                       "This copy runs from the build folder, which every rebuild replaces. Run “build.sh install”, open Desktop Icons from the Applications folder in your home folder, and turn this on there.")
+                       "This copy runs from the build folder, which every rebuild replaces. Run “build.sh install”, open NF Desktop from the Applications folder in your home folder, and turn this on there.")
                 return
             }
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -45,7 +45,7 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     override init() {
         super.init()
-        let img = NSImage(systemSymbolName: "square.grid.2x2", accessibilityDescription: "Desktop Icons")
+        let img = NSImage(systemSymbolName: "square.grid.2x2", accessibilityDescription: "NF Desktop")
         img?.isTemplate = true
         item.button?.image = img
         if img == nil { item.button?.title = "▦" }
@@ -143,13 +143,13 @@ final class StatusMenu: NSObject, NSMenuDelegate {
             if on { NSApp.activate(ignoringOtherApps: true) }
         })
         m.addItem(ticked("Start at Login", LoginItem.isOn) { LoginItem.toggle() })
-        m.addItem(ClosureItem("About Desktop Icons") {
+        m.addItem(ClosureItem("About NF Desktop") {
             NSApp.activate(ignoringOtherApps: true)
             NSApp.orderFrontStandardAboutPanel(options: [.credits: NSAttributedString(
-                string: "Desktop icons for Macs that use another file browser in place of Finder.\n\nThis program comes with no warranty. You may share and change it under the GNU General Public License, version 3.\n\nSource, help and contact: https://github.com/stone30513/desktop-icons",
+                string: "NF Desktop: Desktop icons whose names wrap onto several lines.\n\nA fork of Desktop Icons by stone30513 (https://github.com/stone30513/desktop-icons).\n\nThis program comes with no warranty. You may share and change it under the GNU General Public License, version 3.\n\nSource: https://github.com/notforgottenlabs/desktop-icons",
                 attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor])])
         })
-        m.addItem(ClosureItem("Quit Desktop Icons") { NSApp.terminate(nil) })
+        m.addItem(ClosureItem("Quit NF Desktop") { NSApp.terminate(nil) })
     }
 }
 
@@ -231,7 +231,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         func top(_ title: String, _ menu: NSMenu) { let mi = NSMenuItem(title: title, action: nil, keyEquivalent: ""); mi.submenu = menu; main.addItem(mi) }
         func sel() -> [Item] { Desk.shared.selectedItems }
 
-        let appMenu = NSMenu(title: "Desktop Icons")
+        let appMenu = NSMenu(title: "NF Desktop")
         appMenu.addItem(ClosureItem("Settings…", key: ",") { ViewOptions.shared.show() })
         appMenu.addItem(.separator())
         let services = NSMenuItem(title: "Services", action: nil, keyEquivalent: "")
@@ -244,9 +244,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appMenu.addItem(.separator())
         // In background mode the top-left menus belong to another app, so Command-Q must not quit this one.
         // Quit is on the menu-bar icon; the shortcut works only in Dock mode, where this menu is on screen.
-        appMenu.addItem(NSMenuItem(title: "Quit Desktop Icons", action: #selector(NSApplication.terminate(_:)),
+        appMenu.addItem(NSMenuItem(title: "Quit NF Desktop", action: #selector(NSApplication.terminate(_:)),
                                    keyEquivalent: D.defaults.bool(forKey: "showInDock") ? "q" : ""))
-        top("Desktop Icons", appMenu)
+        top("NF Desktop", appMenu)
 
         let file = NSMenu(title: "File")
         file.addItem(ClosureItem("New Folder") { Desk.shared.newFolder() })

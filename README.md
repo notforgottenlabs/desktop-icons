@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="docs/logo.svg" width="112" alt="Desktop Icons app icon">
+  <img src="docs/logo.svg" width="112" alt="NF Desktop app icon">
 </p>
 
-<h1 align="center">Desktop Icons</h1>
+<h1 align="center">NF Desktop</h1>
+
+<p align="center"><i>A fork of <a href="https://github.com/stone30513/desktop-icons">Desktop Icons</a> by stone30513, licensed GPL-3.0.</i></p>
 
 <p align="center"><b>Desktop icons for Macs that use another file browser in place of Finder.</b></p>
 
@@ -24,10 +26,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/desktop.svg" width="860" alt="Drawing of a Mac Desktop with Desktop Icons running: files, folders, a disk and the Trash on the Desktop, and a folder opened in a two-pane file browser">
+  <img src="docs/desktop.svg" width="860" alt="Drawing of a Mac Desktop with NF Desktop running: files, folders, a disk and the Trash on the Desktop, and a folder opened in a two-pane file browser">
 </p>
 
-If you have made an app such as ForkLift your file browser and hidden Finder, your Desktop goes blank, because Finder is the program that draws Desktop icons. Turning Finder's Desktop back on brings the icons back, but folders you double-click there open in Finder again. Desktop Icons is a small separate app that draws the contents of your Desktop folder itself and opens folders in the file browser you chose.
+If you have made an app such as ForkLift your file browser and hidden Finder, your Desktop goes blank, because Finder is the program that draws Desktop icons. Turning Finder's Desktop back on brings the icons back, but folders you double-click there open in Finder again. NF Desktop is a small separate app that draws the contents of your Desktop folder itself and opens folders in the file browser you chose.
 
 > [!NOTE]
 > It is a personal tool shared as it is. See [Support](#support) before relying on it.
@@ -53,7 +55,7 @@ If you have made an app such as ForkLift your file browser and hidden Finder, yo
 
 ## How to set it up
 
-Desktop Icons changes no system setting itself. With Finder as your file browser (the default), the setup is two steps. Finder does **not** need to be quit; only its own Desktop icons must be hidden. Run the command in Terminal.
+NF Desktop changes no system setting itself. With Finder as your file browser (the default), the setup is two steps. Finder does **not** need to be quit; only its own Desktop icons must be hidden. Run the command in Terminal.
 
 **1. Stop Finder drawing its own Desktop icons,** so you never get two sets.
 
@@ -61,7 +63,7 @@ Desktop Icons changes no system setting itself. With Finder as your file browser
 defaults write com.apple.finder CreateDesktop -bool false && killall Finder
 ```
 
-**2. Download or build Desktop Icons and open it** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
+**2. Build NF Desktop and open it** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
 
 Using another file browser such as ForkLift? Put its bundle identifier in place of `com.apple.finder`; this prints it:
 
@@ -69,7 +71,7 @@ Using another file browser such as ForkLift? Put its bundle identifier in place 
 osascript -e 'id of app "ForkLift"'
 ```
 
-Then either make it the Mac's file viewer (`defaults write -g NSFileViewer -string <bundle id>`, then log out and back in) or name it for Desktop Icons only, as described under "Which file browser it uses" below.
+Then either make it the Mac's file viewer (`defaults write -g NSFileViewer -string <bundle id>`, then log out and back in) or name it for NF Desktop only, as described under "Which file browser it uses" below.
 
 ### What macOS still keeps
 
@@ -78,7 +80,7 @@ Then either make it the Mac's file viewer (`defaults write -g NSFileViewer -stri
 
 ### Undo it
 
-Bring Finder and its Desktop icons back (quit Desktop Icons first, or you will see two sets):
+Bring Finder and its Desktop icons back (quit NF Desktop first, or you will see two sets):
 
 ```
 defaults delete com.apple.finder CreateDesktop; killall Finder
@@ -92,37 +94,29 @@ defaults delete -g NSFileViewer
 
 ### Which file browser it uses
 
-Desktop Icons works out the file browser by itself: it uses the app named by the `NSFileViewer` setting, if you set one. If that is not set, Finder is used. The menu-bar menu shows which one it found, as "Open Desktop in …".
+NF Desktop works out the file browser by itself: it uses the app named by the `NSFileViewer` setting, if you set one. If that is not set, Finder is used. The menu-bar menu shows which one it found, as "Open Desktop in …".
 
 Any file browser that opens a folder handed to it by macOS should work. Only ForkLift 4 has been tested.
 
-To name a file browser for Desktop Icons only:
+To name a file browser for NF Desktop only:
 
 ```
-defaults write io.github.stone30513.desktop-icons fileBrowser -string com.example.SomeBrowser
+defaults write io.github.notforgottenlabs.nf-desktop fileBrowser -string com.example.SomeBrowser
 ```
 
 ## Download
 
-For Apple silicon Macs. [Download the latest release](https://github.com/stone30513/desktop-icons/releases/latest/download/Desktop-Icons.zip), unzip it, and move **Desktop Icons.app** into the Applications folder in your home folder (`~/Applications`; make it if it is not there). Start at Login works only from an Applications folder.
-
-The app is not signed with an Apple developer certificate, so macOS blocks it the first time:
-
-1. Open **Desktop Icons**. macOS says it cannot check the app; click **Done**.
-2. Open System Settings → **Privacy & Security**, scroll down, and click **Open Anyway** beside Desktop Icons.
-3. Click **Open** when macOS asks again. It remembers the choice for this copy.
-
-Each new release is a new program to macOS: these steps, the Desktop folder question and Full Disk Access come back after an update.
+There is no prebuilt release of NF Desktop yet; build it yourself (next section). The first time you open it, macOS blocks it because it is only ad-hoc signed: open System Settings → **Privacy & Security**, scroll down, click **Open Anyway** beside NF Desktop, then click **Open** when macOS asks again.
 
 ## Build and install
 
 To build it yourself instead of downloading:
 
 ```
-git clone https://github.com/stone30513/desktop-icons.git
+git clone https://github.com/notforgottenlabs/desktop-icons.git
 cd desktop-icons
 ./build.sh install
-open "$HOME/Applications/Desktop Icons.app"
+open "$HOME/Applications/NF Desktop.app"
 ```
 
 `./build.sh` alone builds into `build/`. `./build.sh install` also copies the app to `~/Applications`, which is the copy to run. The app is built for the kind of Mac it is built on; `ARCH=x86_64 ./build.sh` or `ARCH=arm64 ./build.sh` overrides that. The Intel build compiles but has never been run.
@@ -146,7 +140,7 @@ Everything is on the menu-bar icon (a small grid of four squares) and on the rig
 - **Show in Dock** gives the app a Dock icon and its own menus at the top left, as Finder has. Off by default: the app then runs in the background, and the top-left menus keep showing the app you last used.
 - **Show on Every Desktop** shows the icons on every desktop (Space). Off by default, because macOS then draws them late after a swipe; the icons belong to the desktop the app started on.
 - **Let Clicks Through Empty Desktop** passes clicks on the bare Desktop to whatever is underneath, such as widgets. You lose drag-to-select and the right-click menu on the bare Desktop while it is on.
-- **Start at Login** starts the app at login and restarts it if it crashes. It works only from the installed copy in an Applications folder. It writes `~/Library/LaunchAgents/io.github.stone30513.desktop-icons.plist`.
+- **Start at Login** starts the app at login and restarts it if it crashes. It works only from the installed copy in an Applications folder. It writes `~/Library/LaunchAgents/io.github.notforgottenlabs.nf-desktop.plist`.
 
 Hidden files follow Finder's "show hidden files" setting.
 
@@ -155,9 +149,9 @@ Hidden files follow Finder's "show hidden files" setting.
 Turn off Start at Login and quit from the menu-bar icon, then:
 
 ```
-rm -rf "$HOME/Applications/Desktop Icons.app"
-rm -f "$HOME/Library/LaunchAgents/io.github.stone30513.desktop-icons.plist"
-defaults delete io.github.stone30513.desktop-icons
+rm -rf "$HOME/Applications/NF Desktop.app"
+rm -f "$HOME/Library/LaunchAgents/io.github.notforgottenlabs.nf-desktop.plist"
+defaults delete io.github.notforgottenlabs.nf-desktop
 ```
 
 Your files are never stored by the app; it only shows what is in `~/Desktop`.
@@ -178,14 +172,14 @@ Your files are never stored by the app; it only shows what is in `~/Desktop`.
 <summary>Two checks run without showing anything on screen.</summary>
 
 ```
-"build/Desktop Icons.app/Contents/MacOS/Desktop Icons" --selftest
+"build/NF Desktop.app/Contents/MacOS/NF Desktop" --selftest
 ```
 
 lists what it finds on your Desktop and changes nothing.
 
 ```
 mkdir -p /tmp/desk-stress/desk
-cp "build/Desktop Icons.app/Contents/MacOS/Desktop Icons" /tmp/desk-stress/desk-stress
+cp "build/NF Desktop.app/Contents/MacOS/NF Desktop" /tmp/desk-stress/desk-stress
 DESKTOP_ICONS_DIR=/tmp/desk-stress/desk /tmp/desk-stress/desk-stress --stress
 ```
 
@@ -203,8 +197,10 @@ Contributions: by opening a pull request you agree that your contribution is lic
 
 ## Licence
 
-Copyright (C) 2026 stone30513
+Copyright (C) 2026 stone30513 (original Desktop Icons) and notforgottenlabs (NF Desktop changes).
+
+NF Desktop is a fork of [Desktop Icons](https://github.com/stone30513/desktop-icons) by stone30513, kept under the same GPL-3.0 licence.
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
 
-Desktop Icons is not affiliated with, endorsed by or supported by BinaryNights (the makers of ForkLift) or Apple. ForkLift, Finder and macOS are trademarks of their owners.
+NF Desktop is not affiliated with, endorsed by or supported by BinaryNights (the makers of ForkLift) or Apple. ForkLift, Finder and macOS are trademarks of their owners.

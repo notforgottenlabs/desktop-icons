@@ -155,7 +155,7 @@ final class Desk {
     fileprivate var watchRoot = ""
     private var volumeItems: [(Item, String)] = []
     private var volumesBusy = false, volumesStale = false
-    private let volumeQueue = DispatchQueue(label: "io.github.stone30513.desktop-icons.volumes", qos: .userInitiated)
+    private let volumeQueue = DispatchQueue(label: "io.github.notforgottenlabs.nf-desktop.volumes", qos: .userInitiated)
     /// How the disks are read. Replaced in the stress run by one that stalls, to prove the icons keep working.
     lazy var volumeLister: () -> [(Item, String)] = { [unowned self] in self.listVolumes() }
     /// True in the self-test only: read the disks on the spot instead of in the background.
@@ -328,7 +328,7 @@ final class Desk {
     /// Erases everything in the Trash for good, after asking. Nothing can bring the files back.
     func emptyTrash() {
         guard trashEntries(trashURL) != nil else {
-            fail("Could not read the Trash", "macOS guards the Trash folder. Give Desktop Icons Full Disk Access in System Settings → Privacy & Security, then try again.")
+            fail("Could not read the Trash", "macOS guards the Trash folder. Give NF Desktop Full Disk Access in System Settings → Privacy & Security, then try again.")
             return
         }
         let dirs = trashDirs
