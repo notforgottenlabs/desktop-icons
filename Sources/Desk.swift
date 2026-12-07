@@ -203,7 +203,9 @@ final class Desk {
 
     // MARK: geometry
 
-    var labelHeight: CGFloat { ceil(textSize * 1.3) * 2 + 4 }
+    /// How many lines an icon name may wrap onto before it is cut off with an ellipsis.
+    let labelLines = 4
+    var labelHeight: CGFloat { ceil(textSize * 1.3) * CGFloat(labelLines) + 4 }
     var cellSize: CGSize {
         CGSize(width: ((max(iconSize, 56) + 48) * gridSpacing).rounded(),
                height: ((iconSize + labelHeight + 16) * gridSpacing).rounded())
