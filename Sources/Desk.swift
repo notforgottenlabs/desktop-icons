@@ -227,19 +227,23 @@ final class Desk {
         let f = s.frame, v = s.visibleFrame
         return CGRect(x: v.minX - f.minX, y: f.maxY - v.maxY, width: v.width, height: v.height).insetBy(dx: 8, dy: 8)
     }
-    /// Names rarely use every label line, so the unused lines may hang below the usable area (over the Dock's edge) instead of stopping icons far above it.
-    var bottomSlack: CGFloat { ceil(textSize * 1.3) * CGFloat(labelLines - 1) }
+    /// Height of an icon and `lines` lines of its name, from the top of its cell.
+    func contentHeight(lines: Int) -> CGFloat { 6 + iconSize + 5 + ceil(textSize * 1.3) * CGFloat(lines) + 2 }
+    /// Distance from the first row's top to the last row's top. The last row keeps two lines of name above the Dock; a third or
+    /// fourth line of a very long name may run under it, which keeps icons from stopping far above the Dock.
+    func rowSpan(_ screen: Int) -> CGFloat { max(0, area(screen).height - contentHeight(lines: min(2, labelLines))) }
     func gridCounts(_ screen: Int) -> (cols: Int, rows: Int) {
         let a = area(screen)
         return (max(1, Int(a.width / cellSize.width)), rowCount(screen))
     }
-    /// Whole rows that fill the usable height (rounded, not cut off), so the last row sits at the Dock instead of leaving a gap.
+    /// Whole rows that fill the usable height, rounded rather than cut off, so the last row sits at the Dock instead of leaving a gap.
     func rowCount(_ screen: Int) -> Int {
-        max(1, Int(((area(screen).height + bottomSlack) / cellSize.height).rounded()))
+        max(1, Int((rowSpan(screen) / cellSize.height).rounded()) + 1)
     }
     /// Row spacing: the nominal cell height, stretched or squeezed a little so the rows fill the screen exactly.
     func rowPitch(_ screen: Int) -> CGFloat {
-        (area(screen).height + bottomSlack) / CGFloat(rowCount(screen))
+        let n = rowCount(screen)
+        return n > 1 ? rowSpan(screen) / CGFloat(n - 1) : cellSize.height
     }
     /// Cell 0,0 is the top-right corner; columns run leftward, the way Finder fills a Desktop.
     func cellOrigin(_ c: Int, _ r: Int, _ screen: Int) -> CGPoint {
@@ -255,7 +259,7 @@ final class Desk {
     func clamp(_ p: CGPoint, _ screen: Int) -> CGPoint {
         let a = area(screen)
         return CGPoint(x: min(max(p.x, a.minX), max(a.minX, a.maxX - cellSize.width)),
-                       y: min(max(p.y, a.minY), max(a.minY, a.maxY + bottomSlack - rowPitch(screen))))
+                       y: min(max(p.y, a.minY), max(a.minY, a.minY + rowSpan(screen))))
     }
 
     // MARK: saved positions (kept as distance from the top-right corner, so a resolution change does not scatter them)
