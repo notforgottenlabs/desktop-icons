@@ -231,23 +231,31 @@ final class Desk {
     var bottomSlack: CGFloat { ceil(textSize * 1.3) * CGFloat(labelLines - 1) }
     func gridCounts(_ screen: Int) -> (cols: Int, rows: Int) {
         let a = area(screen)
-        return (max(1, Int(a.width / cellSize.width)), max(1, Int((a.height + bottomSlack) / cellSize.height)))
+        return (max(1, Int(a.width / cellSize.width)), rowCount(screen))
+    }
+    /// Whole rows that fill the usable height (rounded, not cut off), so the last row sits at the Dock instead of leaving a gap.
+    func rowCount(_ screen: Int) -> Int {
+        max(1, Int(((area(screen).height + bottomSlack) / cellSize.height).rounded()))
+    }
+    /// Row spacing: the nominal cell height, stretched or squeezed a little so the rows fill the screen exactly.
+    func rowPitch(_ screen: Int) -> CGFloat {
+        (area(screen).height + bottomSlack) / CGFloat(rowCount(screen))
     }
     /// Cell 0,0 is the top-right corner; columns run leftward, the way Finder fills a Desktop.
     func cellOrigin(_ c: Int, _ r: Int, _ screen: Int) -> CGPoint {
         let a = area(screen)
-        return CGPoint(x: a.maxX - CGFloat(c + 1) * cellSize.width, y: a.minY + CGFloat(r) * cellSize.height)
+        return CGPoint(x: a.maxX - CGFloat(c + 1) * cellSize.width, y: a.minY + CGFloat(r) * rowPitch(screen))
     }
     func nearestCell(_ p: CGPoint, _ screen: Int) -> (Int, Int) {
         let a = area(screen), g = gridCounts(screen)
         let c = Int(((a.maxX - p.x - cellSize.width) / cellSize.width).rounded())
-        let r = Int(((p.y - a.minY) / cellSize.height).rounded())
+        let r = Int(((p.y - a.minY) / rowPitch(screen)).rounded())
         return (min(max(c, 0), g.cols - 1), min(max(r, 0), g.rows - 1))
     }
     func clamp(_ p: CGPoint, _ screen: Int) -> CGPoint {
         let a = area(screen)
         return CGPoint(x: min(max(p.x, a.minX), max(a.minX, a.maxX - cellSize.width)),
-                       y: min(max(p.y, a.minY), max(a.minY, a.maxY + bottomSlack - cellSize.height)))
+                       y: min(max(p.y, a.minY), max(a.minY, a.maxY + bottomSlack - rowPitch(screen))))
     }
 
     // MARK: saved positions (kept as distance from the top-right corner, so a resolution change does not scatter them)
