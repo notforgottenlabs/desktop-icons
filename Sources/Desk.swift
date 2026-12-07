@@ -190,11 +190,11 @@ final class Desk {
     var stackBy: StackMode { StackMode(rawValue: defaults.string(forKey: "stackBy") ?? "") ?? .kind }
     var sortBy: SortMode { SortMode(rawValue: defaults.string(forKey: "sortBy") ?? "") ?? .none }
 
-    /// The app that opens folders: the Mac's chosen file viewer (the NSFileViewer setting), with ForkLift as the fallback.
+    /// The app that opens folders: the Mac's chosen file viewer (the NSFileViewer setting), with Finder as the fallback.
     var fileBrowserURL: URL? {
-        let id = defaults.string(forKey: "fileBrowser") ?? defaults.string(forKey: "NSFileViewer") ?? "com.binarynights.ForkLift"
+        let id = defaults.string(forKey: "fileBrowser") ?? defaults.string(forKey: "NSFileViewer") ?? "com.apple.finder"
         return NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)
-            ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.binarynights.ForkLift")
+            ?? NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.finder")
     }
     var fileBrowserName: String {
         guard let u = fileBrowserURL else { return "File Browser" }

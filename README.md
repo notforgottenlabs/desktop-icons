@@ -49,55 +49,42 @@ If you have made an app such as ForkLift your file browser and hidden Finder, yo
 
 - macOS 14 or later. It has been run only on macOS 27 on an Apple silicon Mac.
 - An Apple silicon Mac for the download. To build it yourself instead, the Swift compiler, from Xcode or the Xcode Command Line Tools (`xcode-select --install`).
-- A file browser to open folders in. It was written for and tested with [ForkLift](https://binarynights.com) 4.
+- A file browser to open folders in. Finder is the default; it was originally written for and tested with [ForkLift](https://binarynights.com) 4.
 
 ## How to set it up
 
-Desktop Icons changes no system setting itself. The steps below are the whole setup, start to finish, using ForkLift as the example. For another file browser, put its bundle identifier in place of `com.binarynights.ForkLift`; this prints it:
+Desktop Icons changes no system setting itself. With Finder as your file browser (the default), the setup is two steps. Finder does **not** need to be quit; only its own Desktop icons must be hidden. Run the command in Terminal.
 
-```
-osascript -e 'id of app "ForkLift"'
-```
-
-Run each command in Terminal, one at a time.
-
-**1. Make your file browser the Mac's file viewer.** "Show in Finder" and "Reveal in Finder" in other apps then go to your file browser, and Desktop Icons opens folders in it.
-
-```
-defaults write -g NSFileViewer -string com.binarynights.ForkLift
-```
-
-ForkLift can also set this for you: Settings → General → default file viewer. Log out and back in for every app to pick it up.
-
-**2. Let Finder be quit, and quit it.** This adds Quit to Finder's menu.
-
-```
-defaults write com.apple.finder QuitMenuItem -bool true && killall Finder
-```
-
-**3. Stop Finder drawing its own Desktop icons,** so you never get two sets if Finder starts again.
+**1. Stop Finder drawing its own Desktop icons,** so you never get two sets.
 
 ```
 defaults write com.apple.finder CreateDesktop -bool false && killall Finder
 ```
 
-**4. Download or build Desktop Icons and open it** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
+**2. Download or build Desktop Icons and open it** (next section), allow the Desktop folder when macOS asks, and turn on Start at Login from the menu-bar icon.
+
+Using another file browser such as ForkLift? Put its bundle identifier in place of `com.apple.finder`; this prints it:
+
+```
+osascript -e 'id of app "ForkLift"'
+```
+
+Then either make it the Mac's file viewer (`defaults write -g NSFileViewer -string <bundle id>`, then log out and back in) or name it for Desktop Icons only, as described under "Which file browser it uses" below.
 
 ### What macOS still keeps
 
 - Open and Save dialogs inside apps are the system's own; no app replaces them.
 - The Finder icon and the Trash stay in the Dock, and both open Finder.
-- Some apps start Finder again in the background. After step 3 it stays out of sight; quit it from its menu if a window appears.
 
 ### Undo it
 
 Bring Finder and its Desktop icons back (quit Desktop Icons first, or you will see two sets):
 
 ```
-defaults delete com.apple.finder QuitMenuItem; defaults delete com.apple.finder CreateDesktop; killall Finder
+defaults delete com.apple.finder CreateDesktop; killall Finder
 ```
 
-Send "Show in Finder" back to Finder, then log out and back in:
+If you had set another file viewer, send "Show in Finder" back to Finder, then log out and back in:
 
 ```
 defaults delete -g NSFileViewer
@@ -105,11 +92,11 @@ defaults delete -g NSFileViewer
 
 ### Which file browser it uses
 
-Desktop Icons works out the file browser by itself: it uses the app named by the `NSFileViewer` setting from step 1. If that is not set, ForkLift is used when installed; otherwise folders open in whatever macOS opens folders with, normally Finder. The menu-bar menu shows which one it found, as "Open Desktop in …".
+Desktop Icons works out the file browser by itself: it uses the app named by the `NSFileViewer` setting, if you set one. If that is not set, Finder is used. The menu-bar menu shows which one it found, as "Open Desktop in …".
 
 Any file browser that opens a folder handed to it by macOS should work. Only ForkLift 4 has been tested.
 
-To name a file browser for Desktop Icons only, without step 1:
+To name a file browser for Desktop Icons only:
 
 ```
 defaults write io.github.stone30513.desktop-icons fileBrowser -string com.example.SomeBrowser
