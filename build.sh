@@ -15,7 +15,14 @@ swiftc -swift-version 5 -O -target "${ARCH:-$(uname -m)}-apple-macos14.0" ${SWIF
     -framework AppKit -framework Quartz -framework QuickLookThumbnailing -framework ServiceManagement \
     Sources/*.swift -o "$APP/Contents/MacOS/NF Desktop"
 # Signed for this Mac only ("ad hoc"): enough to run what you built yourself, not a developer signature.
-codesign --force -s - "$APP"
+# If a local certificate named "NF Desktop Local Signing" is in the keychain, sign with it: macOS then sees every rebuild as the
+# same app and keeps the Desktop-folder permission. Without it, fall back to ad hoc (permission is asked again after each build).
+SIGN_ID="${SIGN_ID:-NF Desktop Local Signing}"
+if security find-identity -p codesigning | grep -q "\"$SIGN_ID\""; then
+    codesign --force -s "$SIGN_ID" "$APP"
+else
+    codesign --force -s - "$APP"
+fi
 echo "built: $(pwd)/$APP"
 if [ "${1:-}" = "install" ]; then
     DEST="$HOME/Applications/NF Desktop.app"
